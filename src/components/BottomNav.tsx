@@ -87,18 +87,18 @@ export default function BottomNav() {
   if (pathname === '/login') return null;
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-md border-t border-zinc-800/70 pb-8 pt-2 px-4">
-      <div className="max-w-md mx-auto relative flex justify-between items-center w-full px-2">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-md border-t border-zinc-800/70 pb-8 pt-2 px-2">
+      <div className="max-w-md mx-auto relative flex items-center w-full">
 
         {/* ── Grupo Esquerdo (3 itens) ── */}
-        <div className="flex w-2/5 justify-between">
+        <div className="flex flex-1">
           {leftItems.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className="flex flex-col items-center gap-1 p-2 active:scale-95 transition-transform"
+                className="flex-1 flex flex-col items-center justify-center gap-1 p-1 active:scale-95 transition-transform"
               >
                 {item.icon(active)}
                 <span className={labelClass(active)}>{item.label}</span>
@@ -106,6 +106,9 @@ export default function BottomNav() {
             );
           })}
         </div>
+
+        {/* ── Espaçador para o FAB ── */}
+        <div className="w-[72px] shrink-0"></div>
 
         {/* ── FAB Central (absoluto) ── */}
         <Link
@@ -122,14 +125,14 @@ export default function BottomNav() {
         </Link>
 
         {/* ── Grupo Direito (Config + Perfil + Sair) ── */}
-        <div className="flex w-2/5 justify-between">
+        <div className="flex flex-1">
           {rightItems.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className="flex flex-col items-center gap-1 p-2 active:scale-95 transition-transform"
+                className="flex-1 flex flex-col items-center justify-center gap-1 p-1 active:scale-95 transition-transform"
               >
                 {item.icon(active)}
                 <span className={labelClass(active)}>{item.label}</span>
@@ -140,7 +143,7 @@ export default function BottomNav() {
           {/* Botão Sair — inline no grupo direito */}
           <button
             onClick={handleSignOut}
-            className="flex flex-col items-center gap-1 p-2 active:scale-95 transition-transform"
+            className="flex-1 flex flex-col items-center justify-center gap-1 p-1 active:scale-95 transition-transform"
             aria-label="Sair da conta"
           >
             <svg className="w-6 h-6 text-zinc-500 transition-colors hover:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
