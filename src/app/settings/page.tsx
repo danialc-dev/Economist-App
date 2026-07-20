@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { IconWallet, IconTag, IconTarget, IconPeople } from '@/lib/icons';
 
+export const dynamic = 'force-dynamic';
+
 // ─── Types ───────────────────────────────────────────────
 interface ExpectedIncome {
   id: string;

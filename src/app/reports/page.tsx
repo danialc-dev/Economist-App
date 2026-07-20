@@ -10,6 +10,8 @@ import {
 import DonutChart from '@/components/reports/DonutChart';
 import IncomeProgress from '@/components/reports/IncomeProgress';
 
+export const dynamic = 'force-dynamic';
+
 interface MonthlySummary {
   total_income: number;
   fixed_costs: number;
